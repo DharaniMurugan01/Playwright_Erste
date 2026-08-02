@@ -1,0 +1,68 @@
+# Playwright_Erste
+
+Automated login test suite for the Tricentis Demo Web Shop, built with
+Playwright, pytest, and pytest-bdd (BDD/Gherkin style).
+
+## Project Structure
+
+```
+Playwright_Erste/
+├── features/                  # Gherkin feature files
+│   └── tricentis_login.feature
+├── step_definitions/          # Step implementations
+│   └── login_steps.py
+├── pages/                     # Page Object Model classes
+│   ├── base_page.py
+│   └── login_page.py
+├── utils/                     # Shared helpers
+│   ├── browser_setup.py
+│   └── logger.py
+├── test_data/                 # Test data (no hardcoded creds in code)
+│   └── login_data.json
+├── artifacts/                 # Generated at runtime, git-ignored
+│   ├── screenshots/
+│   ├── videos/
+│   └── traces/
+├── conftest.py                # Pytest fixtures + failure screenshot hook
+├── pytest.ini
+├── requirements.txt
+└── README.md
+```
+
+## Setup
+
+1. Create a virtual environment and install dependencies:
+   ```bash
+   python -m venv venv
+   source venv/bin/activate   # on Windows: venv\Scripts\activate
+   pip install -r requirements.txt
+   playwright install
+   ```
+
+2. (Optional) Update credentials in `test_data/login_data.json`.
+
+## Running the tests
+
+```bash
+pytest
+```
+
+With an HTML report:
+```bash
+pytest --html=artifacts/report.html --self-contained-html
+```
+
+## Artifacts
+
+After a run, check the `artifacts/` folder for:
+- `screenshots/` — manual screenshots + auto-captured failure screenshots
+- `videos/` — full test run recordings
+- `traces/` — Playwright trace files (open with `playwright show-trace artifacts/traces/trace.zip`)
+- `test_run.log` — combined log output from all page objects
+
+## Notes
+
+- Credentials and test data live in `test_data/login_data.json`, not in step
+  definition code.
+- `conftest.py` automatically screenshots any failing test into
+  `artifacts/screenshots/`.

@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Pytest
+.pytest_cache/
+
+# Playwright artifacts
+videos/
+screenshots/
+traces/
+
+# Virtual environment
+venv/
+.env
+
+# VS Code
+.vscode/

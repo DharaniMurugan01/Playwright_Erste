@@ -1,0 +1,4 @@
+[pytest]
+bdd_features_base_dir = features
+python_files = test_*.py login_steps.py
+pythonpath = .
